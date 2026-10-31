@@ -113,6 +113,8 @@ class ChatTemplate:
         self.nemochonk = "MODEL_SETTINGS" in self.source and "[INST]" in self.source
         if self.nemochonk and "[THINK]" in self.source:
             self.keeps_thinking = True
+        # a Qwen3.8 template's reasoning efforts are low, medium and xhigh (CYBER-FROST's and its base's)
+        self.qwen_efforts = self.forced_thinking or "Supported types are xhigh" in self.source
 
     def effort_shown(self, value) -> str | None:
         """Hy4-flash / Ling-3.2-air: a thinking level as given (a config's, a client's) -> the level this model really
