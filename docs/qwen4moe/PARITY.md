@@ -21,7 +21,7 @@ Statuses: `done` (maya-qwen4moe has it: its flag, key or setting is in `src/qwen
 - hy4: 50 flags here, 48 in the plan.
 - distinct flags: 267 here, 264 in the plan.
 - docs/SETTINGS.md: 787 rows of its setting tables name a setting (ds4 246, hy4 125, ik2 80, ling 1, maya 238, mm3 45, shared 52); 1 more names none and is not an item (`Models page: Refusal ablation`). 680 of the rows name an environment variable, 94 a flag (both: 3), 16 only a config, request or GEN key. The plan says about 600 engine-setting rows: that is the rows naming a variable (680).
-- Branches on a family, an engine_kind or an engine's program name: maya.py 164, serve/server.py 20, serve/models.py 56.
+- Branches on a family, an engine_kind or an engine's program name: maya.py 166, serve/server.py 20, serve/models.py 56.
 
 Rows: 115 (done 32, partial 23, planned 35, open 2, n/a 23).
 
@@ -515,7 +515,7 @@ maya.py's check_pc per family (what the PC must have) - check_pc's qwen4moe bran
 
 maya.py's helpers for one other family's setup (hy4, ik2, ling, Qwen3.8, MiniMax quants and places)
 
-- Branches: 9 in `maya.py:glm_draft_length_candidate`, `maya.py:hy4_places`, `maya.py:ik2_dir`, `maya.py:ik2_quant_pick`, `maya.py:ik2_small_pick`, `maya.py:ling_choose_quant`, `maya.py:mm3_own_dir`, `maya.py:q4x_config_migrate`, `maya.py:qwen_places`
+- Branches: 10 in `maya.py:choose_qwen_quant`, `maya.py:glm_draft_length_candidate`, `maya.py:hy4_places`, `maya.py:ik2_dir`, `maya.py:ik2_quant_pick`, `maya.py:ik2_small_pick`, `maya.py:ling_choose_quant`, `maya.py:mm3_own_dir`, `maya.py:q4x_config_migrate`, `maya.py:qwen_places`
 
 ### launcher-server-command
 
@@ -527,7 +527,7 @@ maya.py's server command per family: the model flag, the missing-file check, the
 
 maya.py's setup per family: the family chosen, its title, set_up_<family>, the Intel gates in the setup, the model option - the qwen4moe family: choose_family (--model qwen4, --qwen4moe-quant, a folder or GGUF through tools/qwen4moe_detect.py), its title, set_up_qwen4moe's steps, the Intel gates and the model option
 
-- Branches: 36 in `maya.py:_set_up`, `maya.py:choose_model`, `maya.py:main`, `maya.py:model_option`, `maya.py:set_up_ds4`, `maya.py:set_up_ik2`, `maya.py:set_up_ling`, `maya.py:set_up_nemochonk`, `maya.py:set_up_qwen4moe`, `maya.py:set_up_qwen`, `maya.py:setup_title`
+- Branches: 37 in `maya.py:_set_up`, `maya.py:choose_model`, `maya.py:main`, `maya.py:model_option`, `maya.py:set_up_ds4`, `maya.py:set_up_ik2`, `maya.py:set_up_ling`, `maya.py:set_up_nemochonk`, `maya.py:set_up_qwen4moe`, `maya.py:set_up_qwen_exl3`, `maya.py:set_up_qwen`, `maya.py:setup_title`
 
 ### layer-split
 
@@ -2634,6 +2634,8 @@ Each test in `maya.py`, `serve/server.py`, `serve/models.py`, in the order of th
 | `maya.py` | `hy4_room_due` | `not WIN or (cfg.get("backend") or "cuda") != "cuda" or Path(str(cfg.get("exe") or "")).stem.lower() != "maya-hy4" [program]` | hy4 | room-report |
 | `maya.py` | `hy4_places` | `config_family(cfg) == "hy4" and (cfg.get("installer") or {}).get("model_dir") [family]` | hy4 | launcher-other-families |
 | `maya.py` | `qwen_places` | `config_family(cfg) == "qwen" and (cfg.get("installer") or {}).get("model_dir") [family]` | maya | launcher-other-families |
+| `maya.py` | `choose_qwen_quant` | `exl3_folder_family(a.model_dir) == "qwen" [family]` | maya | launcher-other-families |
+| `maya.py` | `set_up_qwen_exl3` | `a.model_dir and exl3_folder_family(a.model_dir) == "qwen" [family]` | maya | launcher-setup |
 | `maya.py` | `set_up_qwen` | `config_family(c) == "qwen" and ((c.get("installer") or {}).get("qwen_quant") or "q5_k_m") == quant [family]` | maya | launcher-setup |
 | `maya.py` | `ik2_small_pick` | `config_family(prev) == "ik2" and Q.ik2_small_key(Q.config_key(prev)) [family]` | ik2 | launcher-other-families |
 | `maya.py` | `ik2_quant_pick` | `config_family(prev) == "ik2" and (prev.get("installer") or {}).get("ik2_quant") [family]` | ik2 | launcher-other-families |

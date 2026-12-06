@@ -2394,6 +2394,7 @@
     "branch:maya.py:ik2_*",
     "branch:maya.py:ling_choose_quant",
     "branch:maya.py:qwen_places",
+    "branch:maya.py:choose_qwen_quant",
     "branch:maya.py:q4x_config_migrate",
     "branch:maya.py:mm3_own_dir",
     "branch:maya.py:glm_draft_length_candidate"
